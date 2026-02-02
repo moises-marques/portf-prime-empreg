@@ -1,0 +1,827 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  font-family: 'Inter', sans-serif;
+  background-color: #f4f6f8;
+}
+
+/* HEADER FIXO COM EFEITO VIDRO */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  padding: 0px 20px;
+}
+
+.header-container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* EFEITO PRA FAZER O HEADER SUMIR E VOLTAR VERTICALMENTE */
+
+.header {
+  transition: transform 0.35s ease;
+}
+
+/* FUNÇÃO PRA ALINHAR CADA SEÇÃO NA POSIÇÃO HIERARQUIA */
+
+.video-section {
+  scroll-margin-top: 80px;
+}
+
+/* BOTÃO CV FLUTUANTE – ESQUERDA INFERIOR */
+
+.about-cta {
+  position: fixed;
+  left: 24px;
+  bottom: 90px; /* sobe um pouco pra não brigar com o WhatsApp */
+  z-index: 9999;
+}
+
+/* BOTÃO */
+.about-cta .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  background: linear-gradient(135deg, #fa6901, #0602fc);
+  color: #fff;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* HOVER */
+.about-cta .btn-primary:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.infor {
+  position: relative;
+  top: -25px
+}
+
+#inicio {
+  scroll-margin-top: 220px;
+  /* altura do header */
+}
+
+/* NAV */
+
+.nav {
+  margin-bottom: 30px;
+}
+
+.nav-lista {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.nav-lista a {
+  position: relative;
+  display: inline-block;
+  /* 🔴 ISSO ERA O PROBLEMA */
+  text-decoration: none;
+  color: #f1f1f1;
+  font-size: 16px;
+  transition: transform 0.25s ease;
+  /* efeito de impulso */
+}
+
+/* LINHA ANIMADA */
+.nav-lista a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background-color: #ffffff;
+  transition: width 0.3s ease;
+}
+
+/* HOVER – LINHA DA ESQUERDA PRA DIREITA */
+.nav-lista a:hover::after {
+  width: 100%;
+}
+
+.nav-lista a:hover {
+  color: #fc0303;
+}
+
+/* HOVER – IMPULSO / DESTAQUE */
+.nav-lista a:hover {
+  transform: scale(1.12);
+}
+
+/* NOME PROFISSIONAL */
+
+.nome-profissional {
+  font-size: 36px;
+  color: #fff;
+  white-space: nowrap;
+  display: inline-block;
+
+  /* 🔒 trava o espaço — header não mexe nunca */
+  min-width: 420px;
+
+  /* efeito máquina */
+  clip-path: inset(0 100% 0 0);
+  animation: escreverDireita 4s steps(22) infinite;
+}
+
+@keyframes escreverDireita {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  40% {
+    clip-path: inset(0 0 0 0);
+  }
+
+  70% {
+    clip-path: inset(0 0 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* CARGO PROFISSIONAL */
+
+.cargo-profissional {
+  font-size: 22px;
+  color: #dcdcdc;
+}
+
+.resumo-profissional {
+  font-size: 18px;
+  color: #cfcfcf;
+}
+
+/* EMPURRA CONTEÚDO PRA BAIXO */
+
+.conteudo {
+  padding-top: 160px;
+}
+
+/* SEÇÕES COM FUNDO */
+
+section {
+  scroll-margin-top: 220px;
+  padding: 80px 20px;
+  background-size: cover;
+  background-position: center;
+}
+
+.apresentacao-pessoal {
+  background-image: url("img/venda.jpg");
+}
+
+.pontos-positivos-section {
+  background-image: url("img/venda.jpg");
+}
+
+.video-section {
+  background-image: url("img/maq.png");
+}
+
+.apresentacao {
+  background-image: url("img/venda.jpg");
+}
+
+.competencias {
+  background-image: url("img/venda.jpg");
+}
+
+.rotina {
+  background-image: url("img/venda.jpg");
+}
+
+.seguranca {
+  background-image: url("img/venda.jpg");
+}
+
+.objetivo {
+  background-image: url("img/venda.jpg");
+}
+
+.contato {
+  background-image: url("img/venda.jpg");
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* CARD */
+.card {
+  background: rgba(0, 0, 0, 0.45);
+  /* vidro */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  padding: 25px;
+  border-radius: 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25);
+
+  transition: transform 0.3s ease;
+}
+
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+
+
+.titulo-secao {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+/* TEXTOS MAIORES */
+p,
+li {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* FOTO */
+.foto-pessoa img {
+  width: 180px;
+  border-radius: 10px;
+}
+
+
+/* SEÇÃO DE APRESENTAÇÃO PESSOAL */
+
+.apresentacao-pessoal {
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+}
+
+.apresentacao-pessoal-container {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.foto-pessoa img {
+  width: 180px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.info-pessoal {
+  max-width: 600px;
+}
+
+.info-pessoal h3 {
+  color: #fcf802;
+}
+
+.info-pessoal ul li {
+  color: #fcd305;
+}
+
+.descricao-pessoal {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #fcd305;
+}
+
+.pontos-positivos {
+  padding-left: 20px;
+}
+
+.pontos-positivos li {
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #222;
+}
+
+/* POSICIONAR A SEÇÃO SKILL VERTICALMENTE */
+
+#nivel {
+  scroll-margin-top: 160px;
+  /* altura real do header + respiro */
+}
+
+
+/* Skill Bars Progress Bars Nível de Habilidade Animado  */
+
+.pontos-positivos-section {
+  padding: 80px 20px;
+
+}
+
+.skill {
+  margin-bottom: 20px;
+}
+
+.pontos-positivos-section h3 {
+  color: #fcf802;
+}
+
+.skill span {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #fcd305;
+}
+
+.skill-bar {
+  width: 100%;
+  height: 14px;
+  background: #333;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.skill-level {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #00c853, #64dd17);
+  border-radius: 8px;
+  transition: width 1.5s ease;
+}
+
+
+/* VIDEO DE APRESENTAÇÃO  */
+
+/* SEÇÃO DE VÍDEO */
+.video-section {
+  padding: 90px 20px;
+  background-color: #f4f6f8;
+  text-align: center;
+}
+
+/* TÍTULO */
+.video-title {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #fcf802;
+}
+
+/* CONTAINER DO VÍDEO */
+.video-container {
+  max-width: 500px;
+  height: 340PX;
+  margin: 0 auto 30px auto;
+  border-radius: 16px;
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* VÍDEO */
+.video-container video {
+  width: 100%;
+  height: 340PX;
+  display: block;
+  background-color: #000;
+}
+
+/* DESCRIÇÃO */
+.video-descricao {
+  font-size: 16px;
+  color: #fcd305;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* AJUSTA A POSIÇÃO HIERARQUICA PELO MENU */
+
+/* #video {
+  scroll-margin-top: 220px;
+} */
+
+/* SEÇÃO DE APRESENTAÇÃO PROFISSIONAL */
+
+.apresentacao {
+  padding: 140px 20px;
+  background-color: #ffffff;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.titulo-secao {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #fcf802;
+}
+
+.texto-apresentacao {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fcd305;
+}
+
+/* SEÇÃO COMPETENCIAS */
+
+.competencias {
+  padding: 50px 20px;
+  background-color: #f9f9f9;
+}
+
+.lista-competencias {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.lista-competencias li {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #fcd305;
+}
+
+/* SEÇÃO DE ROTINA */
+
+.rotina {
+  padding: 70px 20px;
+  background-color: #ffffff;
+}
+
+.descricao-rotina {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.lista-rotina {
+  padding-left: 20px;
+}
+
+.lista-rotina li {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #fcd305;
+}
+
+/* SEÇÃO DE SEGURANÇA */
+
+.seguranca {
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+}
+
+.texto-seguranca {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #fcd305;
+}
+
+.lista-seguranca {
+  padding-left: 20px;
+}
+
+.lista-seguranca li {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #fcd305;
+}
+
+/* SEÇÃO DE OBJETIVO */
+
+.objetivo {
+  padding: 150px 20px;
+  background-color: #ffffff;
+}
+
+.objetivo h3 {
+  color: #fcf802;
+}
+
+.texto-objetivo {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fcd305;
+}
+
+/* SEÇÃO DE CONTATOS */
+
+.contato {
+  padding: 130px 20px;
+  background-color: #f9f9f9;
+}
+
+.contato h3 {
+  color: #fcf802;
+}
+
+.texto-contato {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.lista-contato {
+  padding-left: 20px;
+}
+
+.lista-contato li {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #fcd305;
+}
+
+.localizacao {
+  color: #fcd305;
+}
+
+/* BOTÃO WHATSAP FLUTUANTE */
+
+.whatsapp-container {
+  position: fixed;
+  right: 24px;
+  bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 9999;
+}
+
+/* Estilo do título "Fale comigo" */
+
+.whatsapp-title {
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  /* Adicionado para leitura melhor em fundos claros */
+
+  /* Configuração da Animação */
+  animation: piscar-alerta 1s infinite;
+}
+
+/* Regra que define a mudança de cor */
+@keyframes piscar-alerta {
+  0% {
+    color: white;
+    transform: scale(1);
+  }
+
+  50% {
+    color: #fc4b05;
+    /* Cor de destaque (Amarelo) para o alerta */
+    transform: scale(1.05);
+    /* Leve aumento para chamar mais atenção */
+  }
+
+  100% {
+    color: white;
+    transform: scale(1);
+  }
+}
+
+/* O seu botão continua quase igual, mas removemos a posição fixa dele */
+.whatsapp-float {
+  padding: 16px 28px;
+  background-color: #25d366;
+  color: #fff;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: Arial, Helvetica, sans-serif;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* =================================================
+   RESPONSIVIDADE COMPLETA (Ajustada)
+   ================================================= */
+
+@media (max-width: 768px) {
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    position: relative;
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f6f8;
+  }
+
+  /* 1. AJUSTE DE HIERARQUIA DE SCROLL (Ancoragem) */
+  html {
+    scroll-padding-top: 140px;
+    /* Evita que o header cubra o título ao clicar no menu */
+  }
+
+  section,
+  #inicio,
+  #nivel,
+  .video-section {
+    scroll-margin-top: 40px !important;
+  }
+
+  /* 2. HEADER E NOME PROFISSIONAL */
+  .header {
+    position: fixed;
+    width: 100%;
+    height: 190px;
+    background: rgba(10, 10, 10, 0.75);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 0px 20px;
+  }
+
+  .nome-profissional {
+    font-size: 20px;
+    min-width: unset;
+    /* Remove a trava de largura para não vazar da tela */
+    white-space: normal;
+    /* Permite quebra de linha se necessário */
+    display: block;
+    text-align: center;
+    animation: none;
+    clip-path: inset(0 100% 0 0);
+    animation: escreverDireita 4s steps(22) infinite;
+
+  }
+
+  .cargo-profissional {
+    font-size: 18px;
+  }
+
+  .nav-lista {
+    position: relative;
+    gap: 10px;
+    top: 5px;
+  }
+
+  .nav-lista a {
+    font-size: 14px;
+  }
+
+  /* BOTÃO Curriculo FLUTUANTE – ESQUERDA INFERIOR */
+
+.about-cta {
+  position: fixed;
+  left: 10px;
+  bottom: 29px; 
+  z-index: 9999;
+}
+
+/* BOTÃO */
+.about-cta .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, #fa6901, #0602fc);
+  color: #fff;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* HOVER */
+.about-cta .btn-primary:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+  .infor {
+  position: relative;
+  top: -20px
+}
+
+  /* 4. SEÇÕES E CONTEÚDO */
+  .conteudo {
+    padding-top: 140px;
+    /* Ajuste do respiro inicial */
+  }
+
+  section {
+    padding: 40px 15px;
+    /* Reduz o padding lateral para ganhar espaço */
+  }
+
+  .apresentacao-pessoal {
+    padding: 80px 20px;
+  }
+
+  .apresentacao-pessoal-container {
+    flex-direction: column;
+    /* Foto em cima, texto embaixo */
+    text-align: center;
+  }
+
+  .foto-pessoa img {
+    width: 150px;
+    height: auto;
+  }
+
+  .info-pessoal {
+    max-width: 100%;
+  }
+
+  /* 5. VÍDEO */
+  .video-container {
+    width: 100%;
+    height: auto;
+    /* Deixa o vídeo responsivo na proporção */
+  }
+
+  .video-container video {
+    height: auto;
+  }
+
+  /* 6. WHATSAPP FLUTUANTE */
+  .whatsapp-container {
+    right: 15px;
+    /* Cola um pouco mais na borda */
+    bottom: 30px;
+    /* Sobe um pouco mais para não atrapalhar a barra do navegador */
+  }
+
+  .whatsapp-title {
+    font-size: 18px;
+    /* Diminui o "Fale Comigo" para não cobrir a tela */
+  }
+
+  .whatsapp-float {
+    padding: 12px 22px;
+    font-size: 16px;
+  }
+
+  /* 7. CARDS E LISTAS */
+  .card {
+    padding: 15px;
+  }
+
+  .titulo-secao {
+    font-size: 20px;
+  }
+
+  p,
+  li {
+    font-size: 16px;
+    /* Confortável para leitura no celular */
+  }
+}
+
+/* Ajuste fino para telas muito pequenas (iPhone SE, etc) */
+@media (max-width: 380px) {
+  .nav-lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Menu em duas colunas */
+    text-align: center;
+  }
+}
